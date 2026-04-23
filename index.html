@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice — Accueil GENERALI | TMK Performances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#eef7f2;padding:1.5rem;min-height:100vh}
+.page{max-width:820px;margin:0 auto}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.logo-row{display:flex;align-items:center}
+.header-tag{background:white;border:0.5px solid #c8dfd2;border-radius:20px;padding:3px 12px;font-size:12px;color:#5a7a6a}
+
+/* intro */
+.intro{background:white;border-radius:14px;border:0.5px solid #c8dfd2;overflow:hidden;margin-bottom:1.5rem}
+.intro-header{background:#2c7a50;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.intro-title{font-size:13px;font-weight:600;color:white;letter-spacing:.03em}
+.intro-tag{font-size:11px;color:rgba(255,255,255,.7);white-space:nowrap}
+.intro-body{padding:14px 18px 6px}
+.context-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#4a9a72;margin-bottom:7px}
+.context-text{font-size:13px;color:#3a3a38;line-height:1.65;margin-bottom:10px}
+.context-text strong{color:#2c2c2a;font-weight:600}
+.context-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.context-pill{background:#e8f4ee;border:0.5px solid #b8d8c8;border-radius:20px;padding:3px 12px;font-size:12px;color:#2c7a50;font-weight:500}
+.note-green{background:#f4faf7;border-top:0.5px solid #d8ece4;padding:10px 18px;font-size:12px;color:#2c7a50;line-height:1.7}
+
+/* step block */
+.step-block{background:white;border-radius:14px;border:0.5px solid #c8dfd2;overflow:hidden;margin-bottom:1.25rem}
+.step-header{padding:14px 18px;border-bottom:0.5px solid #e8f0ec;display:flex;align-items:center;gap:12px}
+.step-badge{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.sb1{background:#e8f4ee;color:#2c7a50}
+.sb2{background:#ede9fe;color:#6c3bb5}
+.step-title-wrap .step-num{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.n1{color:#4a9a72}.n2{color:#7a3b8c}
+.step-title-wrap .step-name{font-size:15px;font-weight:500;color:#1a1a1a}
+
+.step-body{padding:16px 18px}
+
+/* obj block */
+.obj-block{background:#f4faf7;border-radius:10px;padding:10px 14px;margin-bottom:1.25rem;font-size:13px;color:#2c2c2a;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.obj-block.purple{background:#f5f0ff}
+.obj-icon{flex-shrink:0;margin-top:2px}
+.obj-text strong{color:#2c7a50}
+.obj-block.purple .obj-text strong{color:#6c3bb5}
+
+/* section divider */
+.section-sep{display:flex;align-items:center;gap:10px;margin:20px 0 16px}
+.section-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.section-line{flex:1;height:1px;background:#e8f0ec}
+
+/* answer blocks */
+.questions{display:flex;flex-direction:column;gap:14px}
+.q-block{border-radius:10px;border:0.5px solid #c8dfd2;overflow:hidden}
+.q-head{padding:10px 14px;font-size:13px;font-weight:500;color:#2c2c2a;background:#fafffe;display:flex;align-items:flex-start;gap:8px}
+.q-num-badge{width:22px;height:22px;border-radius:50%;background:#e8f4ee;color:#2c7a50;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.q-num-badge.purple{background:#ede9fe;color:#6c3bb5}
+.q-body{padding:10px 14px;background:white;border-top:0.5px solid #e8f0ec}
+textarea.q-input{width:100%;border:1px solid #c8dfd2;border-radius:8px;padding:8px 10px;font-size:13px;font-family:system-ui,sans-serif;color:#2c2c2a;background:#f9fdfa;outline:none;resize:vertical;line-height:1.55;min-height:68px;transition:border-color .2s}
+textarea.q-input:focus{border-color:#4a9a72;background:white}
+textarea.q-input.filled{border-color:#b8d8c8;background:#f0faf5}
+textarea.q-input:disabled{background:#f4f4f4;color:#888;cursor:not-allowed}
+
+/* field error */
+.field-error{font-size:11.5px;color:#8b1a1a;background:#fff0f0;border:0.5px solid #f5b8b8;border-radius:6px;padding:5px 10px;margin-top:5px;display:none;align-items:center;gap:5px;line-height:1.4}
+.field-error.show{display:flex}
+textarea.invalid{border-color:#e07070!important}
+
+/* paste warn */
+.paste-warn{font-size:11.5px;color:#8b1a1a;background:#fff0f0;border:0.5px solid #f5b8b8;border-radius:6px;padding:5px 10px;margin-top:5px;display:none;align-items:center;gap:5px;line-height:1.4}
+
+/* step footer */
+.step-footer{padding:12px 18px;border-top:0.5px solid #e8f0ec;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.footer-hint{font-size:12px;color:#aaa;font-style:italic}
+.btn-validate{background:#4a9a72;color:white;border:none;border-radius:8px;padding:8px 20px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s}
+.btn-validate:hover:not(:disabled){background:#3d8562}
+.btn-validate:disabled{opacity:.4;cursor:not-allowed}
+
+/* corrigé panel */
+.corrige-panel{background:white;border-radius:14px;border:0.5px solid #c8b8e8;padding:1.5rem;display:none;margin-bottom:1.25rem}
+.corrige-panel.show{display:block}
+.corrige-title{font-size:15px;font-weight:500;color:#2c2c2a;margin-bottom:4px}
+.corrige-sub{font-size:13px;color:#5a7a6a;margin-bottom:1.25rem;line-height:1.6}
+
+/* compare rows */
+.compare-block{margin-bottom:16px}
+.compare-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7a3b8c;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.compare-label::after{content:'';flex:1;height:1px;background:#e8e0f0}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.compare-row{grid-template-columns:1fr}}
+.resp-box{border-radius:8px;padding:10px 14px}
+.resp-box.yours{background:#f4faf7;border:0.5px solid #c8dfd2}
+.resp-box.answer{background:#f5f0ff;border:0.5px solid #c8b8e8}
+.resp-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;display:block}
+.yours .resp-label{color:#4a9a72}
+.answer .resp-label{color:#7a3b8c}
+.resp-text{font-size:13px;line-height:1.6;color:#2c2c2a;font-style:italic}
+.answer .resp-text{font-style:normal;color:#3a2a5a}
+
+/* tip */
+.tip-box{background:#2c2c2a;border-radius:10px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin-top:4px}
+.tip-text{font-size:12.5px;line-height:1.6;color:#c8c8c0}
+.tip-text strong{color:white;font-weight:500}
+
+/* restart */
+.btn-restart{background:white;border:0.5px solid #c8dfd2;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:500;cursor:pointer;color:#5a7a6a;margin-top:10px;display:inline-block}
+.btn-restart:hover{background:#f4faf7}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- TOP -->
+<div class="top">
+  <div class="logo-row">
+    <img src="data:image/png;base64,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" alt="TMK Performances" style="height:36px;width:auto">
+  </div>
+  <span class="header-tag">Exercice — GRC Jour n°2</span>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-header">
+    <span class="intro-title">📋 Mise en situation — Accueil GENERALI</span>
+    <span class="intro-tag">GRC Jour n°2</span>
+  </div>
+  <div class="intro-body">
+    <div class="context-label">Contexte</div>
+    <div class="context-text">
+      Vous travaillez au sein du <strong>service client des assurances GENERALI</strong>.
+      Vous recevez des appels entrants concernant les domaines suivants :
+    </div>
+    <div class="context-pills">
+      <span class="context-pill">🚗 IARD — Auto</span>
+      <span class="context-pill">🏠 IARD — Habitation</span>
+      <span class="context-pill">🏥 Complémentaire santé</span>
+      <span class="context-pill">🛡️ Prévoyance (invalidité, décès)</span>
+    </div>
+  </div>
+  <div class="note-green">
+    
+    Rédigez vos formules avec vos propres mots — le copier-coller est désactivé. Remplissez tous les champs puis cliquez sur <strong>« Valider »</strong> pour voir le corrigé.
+  </div>
+</div>
+
+<!-- ÉTAPE A : Formules d'accueil -->
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-badge sb1">A</div>
+    <div class="step-title-wrap">
+      <div class="step-num n1">Partie A</div>
+      <div class="step-name">Formules d'accueil</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="obj-block">
+      <svg class="obj-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#4a9a72" stroke-width="1.3"/><path d="M8 7v5" stroke="#4a9a72" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#4a9a72"/></svg>
+      <div class="obj-text"><strong>Objectif :</strong> Définissez 3 formules d'accueil permettant de prendre contact avec le client, présenter le service d'accueil et vous présenter — chacune formulée différemment.</div>
+    </div>
+    <div class="questions">
+
+      <div class="q-block">
+        <div class="q-head"><div class="q-num-badge">1</div>Formule d'accueil n°1</div>
+        <div class="q-body">
+          <textarea class="q-input" id="f1" placeholder="Rédigez votre première formule d'accueil…" oninput="onInput('f1')" onpaste="showPaste('f1');return false" ondrop="return false" oncontextmenu="return false"></textarea>
+          <div class="field-error" id="err-f1">⚠ Ce champ ne peut pas être vide.</div>
+          <div class="paste-warn" id="pw-f1">⚠ Le copier-coller est désactivé — rédigez avec vos propres mots.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-head"><div class="q-num-badge">2</div>Formule d'accueil n°2</div>
+        <div class="q-body">
+          <textarea class="q-input" id="f2" placeholder="Rédigez votre deuxième formule d'accueil…" oninput="onInput('f2')" onpaste="showPaste('f2');return false" ondrop="return false" oncontextmenu="return false"></textarea>
+          <div class="field-error" id="err-f2">⚠ Ce champ ne peut pas être vide.</div>
+          <div class="paste-warn" id="pw-f2">⚠ Le copier-coller est désactivé — rédigez avec vos propres mots.</div>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-head"><div class="q-num-badge">3</div>Formule d'accueil n°3</div>
+        <div class="q-body">
+          <textarea class="q-input" id="f3" placeholder="Rédigez votre troisième formule d'accueil…" oninput="onInput('f3')" onpaste="showPaste('f3');return false" ondrop="return false" oncontextmenu="return false"></textarea>
+          <div class="field-error" id="err-f3">⚠ Ce champ ne peut pas être vide.</div>
+          <div class="paste-warn" id="pw-f3">⚠ Le copier-coller est désactivé — rédigez avec vos propres mots.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ÉTAPE B : Identification -->
+<div class="step-block">
+  <div class="step-header">
+    <div class="step-badge sb2">B</div>
+    <div class="step-title-wrap">
+      <div class="step-num n2">Partie B</div>
+      <div class="step-name">Identification du client</div>
+    </div>
+  </div>
+  <div class="step-body">
+    <div class="obj-block purple">
+      <svg class="obj-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#7a3b8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#7a3b8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#7a3b8c"/></svg>
+      <div class="obj-text"><strong>Objectif :</strong> Rédigez une phrase pour identifier le client — personnalisée et chaleureuse, adaptée à un appel <em>entrant</em> (vous ne savez pas encore qui appelle).</div>
+    </div>
+    <div class="questions">
+
+      <div class="q-block">
+        <div class="q-head"><div class="q-num-badge purple">B</div>Phrase d'identification du client</div>
+        <div class="q-body">
+          <textarea class="q-input" id="fid" placeholder="Rédigez votre phrase pour identifier l'interlocuteur…" oninput="onInput('fid')" onpaste="showPaste('fid');return false" ondrop="return false" oncontextmenu="return false"></textarea>
+          <div class="field-error" id="err-fid">⚠ Ce champ ne peut pas être vide.</div>
+          <div class="paste-warn" id="pw-fid">⚠ Le copier-coller est désactivé — rédigez avec vos propres mots.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="step-footer">
+    <span class="footer-hint" id="foot-hint">Complétez les 4 champs pour valider.</span>
+    <button class="btn-validate" id="btn-validate" onclick="valider()" disabled>Valider et voir le corrigé</button>
+  </div>
+</div>
+
+<!-- CORRIGÉ -->
+<div class="corrige-panel" id="corrige">
+  <div class="corrige-title">Corrigé de l'exercice</div>
+  <div class="corrige-sub">Comparez vos formulations aux exemples ci-dessous. L'important : la structure (entreprise · service · prénom) et l'esprit — pas les mots exacts.</div>
+
+  <div class="compare-block">
+    <div class="compare-label">Formule d'accueil n°1</div>
+    <div class="compare-row">
+      <div class="resp-box yours"><span class="resp-label">Votre réponse</span><div class="resp-text" id="r-f1">—</div></div>
+      <div class="resp-box answer"><span class="resp-label">Exemple de référence</span><div class="resp-text">Bonjour, service client GENERALI, [Prénom], bonjour.</div></div>
+    </div>
+  </div>
+
+  <div class="compare-block">
+    <div class="compare-label">Formule d'accueil n°2</div>
+    <div class="compare-row">
+      <div class="resp-box yours"><span class="resp-label">Votre réponse</span><div class="resp-text" id="r-f2">—</div></div>
+      <div class="resp-box answer"><span class="resp-label">Exemple de référence</span><div class="resp-text">Bonjour, vous êtes bien chez GENERALI, service client. Je suis [Prénom], comment puis-je vous aider ?</div></div>
+    </div>
+  </div>
+
+  <div class="compare-block">
+    <div class="compare-label">Formule d'accueil n°3</div>
+    <div class="compare-row">
+      <div class="resp-box yours"><span class="resp-label">Votre réponse</span><div class="resp-text" id="r-f3">—</div></div>
+      <div class="resp-box answer"><span class="resp-label">Exemple de référence</span><div class="resp-text">GENERALI, service client, bonjour — [Prénom] à votre écoute.</div></div>
+    </div>
+  </div>
+
+  <div class="compare-block">
+    <div class="compare-label">Identification du client</div>
+    <div class="compare-row">
+      <div class="resp-box yours"><span class="resp-label">Votre réponse</span><div class="resp-text" id="r-fid">—</div></div>
+      <div class="resp-box answer"><span class="resp-label">Exemple de référence</span><div class="resp-text">À qui ai-je le plaisir de parler ? — ou — Quel est votre nom, s'il vous plaît ?</div></div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span style="font-size:18px;flex-shrink:0">💡</span>
+    <div class="tip-text"><strong>Ce qui compte :</strong> les 3 éléments structurels (entreprise · service · prénom) apparaissent dans vos formules d'accueil. La phrase d'identification utilise le <strong>nom de la personne</strong> — jamais un numéro de contrat. Le client doit se sentir <strong>reconnu dès la première seconde</strong>.</div>
+  </div>
+
+  <button class="btn-restart" onclick="location.reload()">↺ Recommencer l'exercice</button>
+</div>
+
+</div><!-- /page -->
+
+<script>
+const FIELDS = ['f1','f2','f3','fid'];
+
+// Anti copy/paste global
+document.addEventListener('copy',  e => e.preventDefault());
+document.addEventListener('cut',   e => e.preventDefault());
+document.addEventListener('paste', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey||e.metaKey) && ['c','x','v','a'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+
+function showPaste(id) {
+  const el = document.getElementById('pw-'+id);
+  el.style.display = 'flex';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.style.display='none', 3000);
+}
+
+function onInput(id) {
+  const ta  = document.getElementById(id);
+  const val = ta.value.trim();
+  ta.className = 'q-input' + (val ? ' filled' : '');
+  if (val) {
+    ta.classList.remove('invalid');
+    document.getElementById('err-'+id).classList.remove('show');
+  }
+  const allFilled = FIELDS.every(f => document.getElementById(f).value.trim().length > 0);
+  document.getElementById('btn-validate').disabled = !allFilled;
+  const missing = FIELDS.filter(f => !document.getElementById(f).value.trim()).length;
+  document.getElementById('foot-hint').textContent = allFilled
+    ? 'Prêt à valider !'
+    : missing + ' champ(s) sans réponse.';
+}
+
+function valider() {
+  let valid = true;
+  FIELDS.forEach(id => {
+    if (!document.getElementById(id).value.trim()) {
+      document.getElementById(id).classList.add('invalid');
+      document.getElementById('err-'+id).classList.add('show');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    document.querySelector('textarea.invalid').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  // Freeze inputs
+  FIELDS.forEach(id => {
+    const ta = document.getElementById(id);
+    ta.setAttribute('readonly', true);
+    ta.style.background = '#f4f4f4';
+    ta.style.color = '#888';
+    ta.style.cursor = 'default';
+  });
+
+  // Disable button
+  const btn = document.getElementById('btn-validate');
+  btn.disabled = true;
+  btn.style.opacity = '.5';
+  btn.textContent = '✔ Réponses validées';
+  document.getElementById('foot-hint').textContent = 'Consultez le corrigé ci-dessous.';
+
+  // Populate corrigé
+  document.getElementById('r-f1').textContent  = document.getElementById('f1').value.trim();
+  document.getElementById('r-f2').textContent  = document.getElementById('f2').value.trim();
+  document.getElementById('r-f3').textContent  = document.getElementById('f3').value.trim();
+  document.getElementById('r-fid').textContent = document.getElementById('fid').value.trim();
+
+  // Show corrigé
+  const corrige = document.getElementById('corrige');
+  corrige.classList.add('show');
+  setTimeout(() => corrige.scrollIntoView({behavior:'smooth',block:'start'}), 100);
+}
+</script>
+</body>
+</html>
